@@ -977,6 +977,8 @@ pub struct NewTiledPaneAction {
     pub no_focus: bool,
     #[prost(message, optional, tag = "11")]
     pub border_style: ::core::option::Option<BorderStyleOverride>,
+    #[prost(string, optional, tag="12")]
+    pub size: ::core::option::Option<::prost::alloc::string::String>,
 }
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct NewInPlacePaneAction {
@@ -1530,14 +1532,14 @@ pub struct SwitchSessionAction {
     #[prost(bool, tag = "6")]
     pub close_current: bool,
 }
-#[derive(Clone, Copy, PartialEq, ::prost::Message)]
+#[derive(Clone, PartialEq, ::prost::Message)]
 pub struct NewPanePlacement {
     #[prost(oneof = "new_pane_placement::PlacementType", tags = "1, 2, 3, 4, 5, 6, 7, 8")]
     pub placement_type: ::core::option::Option<new_pane_placement::PlacementType>,
 }
 /// Nested message and enum types in `NewPanePlacement`.
 pub mod new_pane_placement {
-    #[derive(Clone, Copy, PartialEq, ::prost::Oneof)]
+    #[derive(Clone, PartialEq, ::prost::Oneof)]
     pub enum PlacementType {
         #[prost(bool, tag = "1")]
         NoPreference(bool),
@@ -1565,7 +1567,7 @@ pub struct NoPreferencePlacement {
     #[prost(message, optional, tag = "2")]
     pub border_style: ::core::option::Option<BorderStyleOverride>,
 }
-#[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct TiledPlacement {
     #[prost(enumeration = "Direction", optional, tag = "1")]
     pub direction: ::core::option::Option<i32>,
@@ -1573,6 +1575,8 @@ pub struct TiledPlacement {
     pub borderless: ::core::option::Option<bool>,
     #[prost(message, optional, tag = "3")]
     pub border_style: ::core::option::Option<BorderStyleOverride>,
+    #[prost(string, optional, tag="4")]
+    pub size: ::core::option::Option<::prost::alloc::string::String>,
 }
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct StackedPlacement {

@@ -1583,6 +1583,7 @@ fn test_client_messages() {
             borderless: None,
             tab_id: None,
             border_style: None,
+            size: None,
         },
         terminal_id: Some(1),
         client_id: Some(100),
@@ -1612,6 +1613,7 @@ fn test_client_messages() {
             borderless: Some(true),
             tab_id: None,
             border_style: None,
+            size: None,
         },
         terminal_id: Some(1),
         client_id: Some(100),
@@ -2948,6 +2950,7 @@ fn test_client_messages() {
             borderless: None,
             tab_id: Some(3),
             border_style: None,
+            size: None,
         },
         terminal_id: Some(1),
         client_id: Some(100),
@@ -2984,6 +2987,7 @@ fn test_client_messages() {
                 direction: None,
                 borderless: None,
                 border_style: None,
+                size: None,
             },
             pane_name: None,
             command: None,
@@ -3463,6 +3467,7 @@ fn test_client_messages() {
                 rounded_corners: Some(false),
                 ..Default::default()
             }),
+            size: None,
         },
         terminal_id: Some(1),
         client_id: Some(100),
@@ -3507,6 +3512,7 @@ fn test_client_messages() {
                 left: Some(LineStyle::Heavy),
                 ..Default::default()
             }),
+            size: None,
         },
         NewPanePlacement::InPlace {
             pane_id_to_replace: Some(PaneId::Terminal(3)),
@@ -4995,4 +5001,44 @@ fn clear_resurrect_command_wire_roundtrip() {
         pane_id: PaneId::Terminal(3),
         resurrect: None,
     });
+}
+
+#[test]
+fn new_tiled_pane_size_wire_roundtrip() {
+    for size in [PercentOrFixed::Percent(30), PercentOrFixed::Fixed(40)] {
+        assert_action_wire_roundtrip(Action::NewTiledPane {
+            direction: Some(Direction::Right),
+            command: None,
+            pane_name: None,
+            near_current_pane: false,
+            no_focus: false,
+            borderless: None,
+            border_style: None,
+            tab_id: None,
+            size: Some(size),
+        });
+    }
+}
+
+#[test]
+fn tiled_placement_size_wire_roundtrip() {
+    for (direction, size) in [
+        (Some(Direction::Down), PercentOrFixed::Percent(30)),
+        (None, PercentOrFixed::Fixed(40)),
+    ] {
+        assert_action_wire_roundtrip(Action::NewBlockingPane {
+            placement: NewPanePlacement::Tiled {
+                direction,
+                borderless: None,
+                border_style: None,
+                size: Some(size),
+            },
+            pane_name: None,
+            command: None,
+            unblock_condition: None,
+            near_current_pane: false,
+            no_focus: false,
+            tab_id: None,
+        });
+    }
 }

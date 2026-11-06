@@ -2,8 +2,8 @@
 
 pub use super::command::{OpenFilePayload, RunCommandAction};
 use super::layout::{
-    FloatingPaneLayout, Layout, PluginAlias, RunPlugin, RunPluginLocation, RunPluginOrAlias,
-    SwapFloatingLayout, SwapTiledLayout, TabLayoutInfo, TiledPaneLayout,
+    FloatingPaneLayout, Layout, PercentOrFixed, PluginAlias, RunPlugin, RunPluginLocation,
+    RunPluginOrAlias, SwapFloatingLayout, SwapTiledLayout, TabLayoutInfo, TiledPaneLayout,
 };
 use crate::cli::CliAction;
 use crate::data::{
@@ -335,6 +335,7 @@ pub enum Action {
         borderless: Option<bool>,
         border_style: Option<BorderStyleOverride>,
         tab_id: Option<usize>,
+        size: Option<PercentOrFixed>,
     },
     /// Open a new pane in place of the focused one, suppressing it instead
     /// Returns: Created pane ID (format: terminal_<id> or plugin_<id>)
@@ -1353,6 +1354,7 @@ impl Action {
                 height,
                 pinned,
                 stacked,
+                size,
                 blocking,
                 block_until_exit_success,
                 block_until_exit_failure,
@@ -1448,6 +1450,7 @@ impl Action {
                             direction,
                             borderless,
                             border_style,
+                            size,
                         }
                     };
 
@@ -1580,6 +1583,7 @@ impl Action {
                             borderless,
                             border_style,
                             tab_id,
+                            size,
                         }])
                     }
                 } else {
@@ -1625,6 +1629,7 @@ impl Action {
                             borderless,
                             border_style,
                             tab_id,
+                            size,
                         }])
                     }
                 }
@@ -4260,6 +4265,7 @@ mod tests {
             borderless: None,
             tab_id: None,
             border_style: border_style.map(|s| s.to_string()),
+            size: None,
             notify: Default::default(),
         }
     }
@@ -4466,6 +4472,7 @@ mod tests {
     fn test_new_pane_tiled_with_tab_id() {
         let cli_action = CliAction::NewPane {
             direction: Some(Direction::Right),
+            size: None,
             command: vec![],
             plugin: None,
             cwd: None,
@@ -4512,6 +4519,7 @@ mod tests {
     fn test_new_pane_tiled_without_tab_id() {
         let cli_action = CliAction::NewPane {
             direction: None,
+            size: None,
             command: vec![],
             plugin: None,
             cwd: None,
@@ -4558,6 +4566,7 @@ mod tests {
     fn test_new_in_place_pane_with_pane_id_to_replace() {
         let cli_action = CliAction::NewPane {
             direction: None,
+            size: None,
             command: vec![],
             plugin: None,
             cwd: None,
@@ -4606,6 +4615,7 @@ mod tests {
     fn test_new_in_place_pane_with_malformed_pane_id() {
         let cli_action = CliAction::NewPane {
             direction: None,
+            size: None,
             command: vec![],
             plugin: None,
             cwd: None,
@@ -4645,6 +4655,7 @@ mod tests {
     fn test_new_pane_floating_with_tab_id() {
         let cli_action = CliAction::NewPane {
             direction: None,
+            size: None,
             command: vec![],
             plugin: None,
             cwd: None,
@@ -4691,6 +4702,7 @@ mod tests {
     fn test_new_pane_stacked_with_tab_id() {
         let cli_action = CliAction::NewPane {
             direction: None,
+            size: None,
             command: vec!["ls".into()],
             plugin: None,
             cwd: None,
@@ -4737,6 +4749,7 @@ mod tests {
     fn test_new_pane_blocking_with_tab_id() {
         let cli_action = CliAction::NewPane {
             direction: None,
+            size: None,
             command: vec!["ls".into()],
             plugin: None,
             cwd: None,
@@ -4849,6 +4862,7 @@ mod tests {
     fn test_new_pane_plugin_tiled_with_tab_id() {
         let cli_action = CliAction::NewPane {
             direction: None,
+            size: None,
             command: vec![],
             plugin: Some("zellij:strider".into()),
             cwd: None,
@@ -4895,6 +4909,7 @@ mod tests {
     fn test_new_pane_plugin_floating_with_tab_id() {
         let cli_action = CliAction::NewPane {
             direction: None,
+            size: None,
             command: vec![],
             plugin: Some("zellij:strider".into()),
             cwd: None,
